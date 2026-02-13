@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Healthy Life Pro</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#43cea2,#185a9d);
+    color:white;
+    overflow-x:hidden;
+}
+
+.navbar{
+    display:none;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+    background:rgba(0,0,0,0.2);
+    backdrop-filter:blur(10px);
+    box-shadow:0 4px 16px rgba(0,0,0,0.2);
+}
+
+.navbar h2{ margin:0; font-size:24px; }
+
+.navbar button{
+    background:white;
+    border:none;
+    padding:8px 15px;
+    border-radius:20px;
+    cursor:pointer;
+    font-weight:bold;
+    transition: all 0.3s ease;
+    color:#185a9d;
+}
+
+.navbar button:hover{
+    background:#f0f0f0;
+    transform:scale(1.05);
+}
+
+.section{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from { opacity:0; transform:translateY(30px); }
+    to { opacity:1; transform:translateY(0); }
+}
+
+.card{
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+    padding:30px;
+    border-radius:20px;
+    width:100%;
+    max-width:500px;
+    box-shadow:0 8px 32px rgba(0,0,0,0.3);
+    text-align:center;
+    border:1px solid rgba(255,255,255,0.2);
+    animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity:0; }
+    to { opacity:1; }
+}
+
+.site-title{
+    font-size:28px;
+    font-weight:bold;
+    margin-bottom:10px;
+    text-shadow:0 2px 4px rgba(0,0,0,0.3);
+}
+
+input,select,textarea{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:10px;
+    border:none;
+    box-sizing:border-box;
+    font-size:16px;
+    transition: box-shadow 0.3s;
+}
+
+input:focus, select:focus, textarea:focus{
+    outline:none;
+    box-shadow:0 0 10px rgba(255,255,255,0.5);
+}
+
+.btn-main{
+    width:100%;
+    padding:12px;
+    border-radius:25px;
+    border:none;
+    background:linear-gradient(45deg,#fff,#e0e0e0);
+    color:#185a9d;
+    font-weight:bold;
+    cursor:pointer;
+    transition: all 0.3s ease;
+    font-size:16px;
+}
+
+.btn-main:hover{
+    background:linear-gradient(45deg,#e0e0e0,#fff);
+    transform:scale(1.05);
+    box-shadow:0 4px 16px rgba(0,0,0,0.2);
+}
+
+.link{
+    margin-top:10px;
+    cursor:pointer;
+    text-decoration:underline;
+    color:#fff;
+    transition: color 0.3s;
+}
+
+.link:hover{
+    color:#ddd;
+}
+
+#signupSection,#homeSection,#dietSection,#feedbackSection{
+    display:none;
+}
+
+ul{
+    padding-left:20px;
+    text-align:left;
+    list-style-type: none;
+}
+
+ul li{
+    margin:5px 0;
+    padding:5px;
+    background:rgba(255,255,255,0.1);
+    border-radius:8px;
+}
+
+.radio-group {
+    display: flex;
+    justify-content: space-around;
+    margin: 10px 0;
+    flex-wrap:wrap;
+}
+
+.radio-group label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-size:16px;
+    margin:5px;
+}
+
+.radio-group input {
+    margin-right: 8px;
+}
+
+.exercise-section{
+    margin-top:20px;
+    text-align:left;
+}
+
+.exercise-section h3{
+    text-align:center;
+    margin-bottom:10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="section" id="loginSection">
+<div class="card">
+<div class="site-title">Healthy Life Pro</div>
+<h2>Login</h2>
+<input type="text" id="loginUser" placeholder="Username">
+<input type="password" id="loginPass" placeholder="Password">
+<button class="btn-main" onclick="login()">Login</button>
+<div class="link" onclick="showSignup()">Don't have account? Sign Up</div>
+</div>
+</div>
+
+<!-- SIGNUP -->
+<div class="section" id="signupSection">
+<div class="card">
+<div class="site-title">Healthy Life Pro</div>
+<h2>Sign Up</h2>
+<input type="text" id="signupUser" placeholder="Username">
+<input type="password" id="signupPass" placeholder="Password">
+<button class="btn-main" onclick="signup()">Create Account</button>
+<div class="link" onclick="showLogin()">Already have account? Login</div>
+</div>
+</div>
+
+<!-- NAVBAR -->
+<div class="navbar" id="navbar">
+<h2>Healthy Life Pro</h2>
+<div>
+<button onclick="showHome()">Home</button>
+<button onclick="showDiet()">Diet</button>
+<button onclick="showFeedback()">Feedback</button>
+<button onclick="logout()">Logout</button>
+</div>
+</div>
+
+<!-- HOME -->
+<div class="section" id="homeSection">
+<div class="card">
+<h1>Welcome 👋</h1>
+<img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061"
+style="width:100%; border-radius:15px; margin:15px 0; height:220px; object-fit:cover; box-shadow:0 4px 16px rgba(0,0,0,0.2);">
+<p>Your Smart Health & Diet Planner</p>
+<button class="btn-main" onclick="showDiet()">Start Diet Plan</button>
+</div>
+</div>
+
+<!-- DIET -->
+<div class="section" id="dietSection">
+<div class="card">
+<h2>Advanced Diet Planner</h2>
+
+<input type="number" id="age" placeholder="Age">
+<input type="number" id="weight" placeholder="Current Weight (kg)">
+<input type="number" id="height" placeholder="Height (cm)">
+
+<select id="activity">
+<option value="">Activity Level</option>
+<option value="1.2">Sedentary</option>
+<option value="1.375">Light Exercise</option>
+<option value="1.55">Moderate Exercise</option>
+<option value="1.725">Heavy Exercise</option>
+</select>
+
+<div class="radio-group">
+<label><input type="radio" name="gender" value="male"> Male</label>
+<label><input type="radio" name="gender" value="female"> Female</label>
+</div>
+
+<select id="dietPref">
+<option value="">Diet Preference</option>
+<option value="veg">Pure Veg</option>
+<option value="nonveg">Non-Veg</option>
+</select>
+
+<select id="goal">
+<option value="">Select Goal</option>
+<option value="lose">Lose Weight</option>
+<option value="gain">Gain Weight</option>
+<option value="maintain">Maintain Weight</option>
+</select>
+
+<input type="number" id="targetCalories" placeholder="Target Calorie Change per Day (e.g., -500)">
+<input type="number" id="days" placeholder="Over How Many Days?">
+
+<button class="btn-main" onclick="calculate()">Generate Plan</button>
+
+<div id="result" style="margin-top:15px;"></div>
+<div id="dietPlan"></div>
+<div id="exercisePlan"></div>
+</div>
+</div>
+
+<!-- FEEDBACK -->
+<div class="section" id="feedbackSection">
+  <div class="card">
+    <h2>Feedback</h2>
+    <input type="text" id="feedbackName" placeholder="Your Name">
+    <input type="email" id="feedbackEmail" placeholder="Your Email">
+    <textarea id="feedbackMsg" placeholder="Your Feedback"></textarea>
+    <button class="btn-main" onclick="submitFeedback()">Submit Feedback</button>
+    <div id="feedbackResult" style="margin-top:10px;"></div>
+    <button class="btn-main" style="margin-top:10px;" onclick="showHome()">Back to Home</button>
+  </div>
+</div>
+
+<script>
+
+/* Signup */
+function signup(){
+var user=document.getElementById("signupUser").value;
+var pass=document.getElementById("signupPass").value;
+
+if(user && pass){
+localStorage.setItem("user",user);
+localStorage.setItem("pass",pass);
+alert("Account Created Successfully!");
+showLogin();
+}else{
+alert("Please fill all fields");
+}
+}
+
+/* Login */
+function login(){
+var user=document.getElementById("loginUser").value;
+var pass=document.getElementById("loginPass").value;
+
+if(user===localStorage.getItem("user") &&
+pass===localStorage.getItem("pass")){
+document.getElementById("loginSection").style.display="none";
+document.getElementById("navbar").style.display="flex";
+document.getElementById("homeSection").style.display="flex";
+}else{
+alert("Invalid Username or Password");
+}
+}
+
+/* Logout */
+function logout(){ location.reload(); }
+
+/* Show Sections */
+function showSignup(){
+document.getElementById("loginSection").style.display="none";
+document.getElementById("signupSection").style.display="flex";
+}
+
+function showLogin(){
+document.getElementById("signupSection").style.display="none";
+document.getElementById("loginSection").style.display="flex";
+}
+
+function showHome(){
+document.getElementById("dietSection").style.display="none";
+document.getElementById("feedbackSection").style.display="none";
+document.getElementById("homeSection").style.display="flex";
+}
+
+function showDiet(){
+document.getElementById("homeSection").style.display="none";
+document.getElementById("feedbackSection").style.display="none";
+document.getElementById("dietSection").style.display="flex";
+}
+
+function showFeedback(){
+document.getElementById("homeSection").style.display="none";
+document.getElementById("dietSection").style.display="none";
+document.getElementById("feedbackSection").style.display="flex";
+}
+
+/* Diet Calculation */
+function calculate(){
+
+var age=parseFloat(document.getElementById("age").value);
+var weight=parseFloat(document.getElementById("weight").value);
+var height=parseFloat(document.getElementById("height").value);
+var activity=parseFloat(document.getElementById("activity").value);
+var goal=document.getElementById("goal").value;
+var gender=document.querySelector('input[name="gender"]:checked') ? document.querySelector('input[name="gender"]:checked').value : '';
+var dietPref=document.getElementById("dietPref").value;
+var targetCalories=parseFloat(document.getElementById("targetCalories").value) || 0;
+var days=parseFloat(document.getElementById("days").value) || 0;
+
+if(!age || !weight || !height || !activity || !goal || !gender || !dietPref){
+alert("Please fill all fields");
+return;
+}
+
+var bmi=weight/((height/100)*(height/100));
+var bmr = gender === 'male' ? (10*weight + 6.25*height - 5*age + 5) : (10*weight + 6.25*height - 5*age - 161);
+var dailyCalories = bmr * activity;
+
+var advice="";
+var mealPlan="";
+var exercisePlan="";
+
+if(goal==="lose"){
+advice="Reduce 400-500 kcal daily for healthy fat loss.";
+if(dietPref==="veg"){
+mealPlan="<h3>🥗 Weight Loss Meal Plan (Veg)</h3><ul>\
+<li><b>Breakfast:</b> Oats + Fruits + Green Tea</li>\
+<li><b>Lunch:</b> Grilled Paneer + Salad</li>\
+<li><b>Snack:</b> Nuts + Buttermilk</li>\
+<li><b>Dinner:</b> Vegetable Soup + 1 Chapati</li>\
+</ul>";
+} else {
+mealPlan="<h3>🥗 Weight Loss Meal Plan (Non-Veg)</h3><ul>\
+<li><b>Breakfast:</b> Oats + Fruits + Green Tea</li>\
+<li><b>Lunch:</b> Grilled Chicken + Salad</li>\
+<li><b>Snack:</b> Nuts + Buttermilk</li>\
+<li><b>Dinner:</b> Vegetable Soup + 1 Chapati</li>\
+</ul>";
+}
+exercisePlan="<div class='exercise-section'><h3>🏃 Suggested Exercises for Weight Loss</h3><ul>\
+<li><b>Cardio:</b> 30-45 min brisk walking or jogging daily</li>\
+<li><b>Strength:</b> Bodyweight squats, push-ups, planks (3 sets of 10-15 reps)</li>\
+<li><b>Tip:</b> Combine with HIIT sessions 3x/week for faster results</li>\
+</ul></div>";
+}
+else if(goal==="gain"){
+advice="Increase 300-500 kcal daily with protein-rich foods.";
+if(dietPref==="veg"){
+mealPlan="<h3>💪 Weight Gain Meal Plan (Veg)</h3><ul>\
+<li><b>Breakfast:</b> Eggs + Peanut Butter Toast + Milk</li>\
+<li><b>Lunch:</b> Rice + Dal + Paneer</li>\
+<li><b>Snack:</b> Berry/Banana Smoothie + Cheesy Avocado Toast</li>\
+<li><b>Dinner:</b> Dal, Rice/Vegetable Tofu Biryani + Curd</li>\
+</ul>";
+} else {
+mealPlan="<h3>💪 Weight Gain Meal Plan (Non-Veg)</h3><ul>\
+<li><b>Breakfast:</b> Eggs + Peanut Butter Toast + Milk</li>\
+<li><b>Lunch:</b> Rice + Dal + Chicken</li>\
+<li><b>Snack:</b> Banana Shake / Fish Crackers</li>\
+<li><b>Dinner:</b> Fish Fry or Grill / Chicken Curry with Rice + Curd</li>\
+</ul>";
+}
+exercisePlan="<div class='exercise-section'><h3>🏋️ Suggested Exercises for Weight Gain</h3><ul>\
+<li><b>Strength:</b> Weight lifting - Bench press, squats, deadlifts (3-4 sets of 8-12 reps)</li>\
+<li><b>Compound:</b> Focus on compound movements to build muscle mass</li>\
+<li><b>Tip:</b> Rest days are important; aim for progressive overload</li>\
+</ul></div>";
+}
+else{
+advice="Maintain balanced calorie intake.";
+if(dietPref==="veg"){
+mealPlan="<h3>🍽 Maintenance Meal Plan (Veg)</h3><ul>\
+<li><b>Breakfast:</b> Poha/Upma + Fruit</li>\
+<li><b>Lunch:</b> Balanced Indian Thali</li>\
+<li><b>Snack:</b> Sprouts / Nuts</li>\
+<li><b>Dinner:</b> Light Home Cooked Meal (Veg)</li>\
+</ul>";
+} else {
+mealPlan="<h3>🍽 Maintenance Meal Plan (Non-Veg)</h3><ul>\
+<li><b>Breakfast:</b> Poha/Upma + Fruit</li>\
+<li><b>Lunch:</b> Balanced Indian Thali</li>\
+<li><b>Snack:</b> Sprouts / Nuts</li>\
+<li><b>Dinner:</b> Light Home Cooked Meal</li>\
+</ul>";
+}
+exercisePlan="<div class='exercise-section'><h3>🤸 Suggested Exercises for Maintenance</h3><ul>\
+<li><b>Mixed:</b> 20-30 min yoga or pilates 3x/week</li>\
+<li><b>Cardio:</b> Light walking or cycling for 30 min daily</li>\
+<li><b>Tip:</b> Include flexibility and balance exercises</li>\
+</ul></div>";
+}
+
+var totalChange = targetCalories * days;
+advice += " Target change: " + totalChange + " kcal over " + days + " days.";
+
+document.getElementById("result").innerHTML=
+"<b>BMI:</b> "+bmi.toFixed(1)+"<br>"+
+"<b>Estimated Calories:</b> "+dailyCalories.toFixed(0)+" kcal<br>"+
+"<b>Advice:</b> "+advice;
+
+document.getElementById("dietPlan").innerHTML=mealPlan;
+document.getElementById("exercisePlan").innerHTML=exercisePlan;
+}
+
+/* Feedback */
+function submitFeedback(){
+  var name = document.getElementById("feedbackName").value;
+  var email = document.getElementById("feedbackEmail").value;
+  var msg = document.getElementById("feedbackMsg").value;
+
+  if(!name || !email || !msg){
+    alert("Please fill all fields");
+    return;
+  }
+
+  var feedbacks = JSON.parse(localStorage.getItem("feedbacks") || "[]");
+  feedbacks.push({name: name, email: email, msg: msg});
+  localStorage.setItem("feedbacks", JSON.stringify(feedbacks));
+
+  document.getElementById("feedbackResult").innerHTML = "<b>Thank you for your feedback! ✅</b>";
+
+  document.getElementById("feedbackName").value = "";
+  document.getElementById("feedbackEmail").value = "";
+  document.getElementById("feedbackMsg").value = "";
+}
+</script>
+
+</body>
+</html>
